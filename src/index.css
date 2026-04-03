@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* 
+  Tailwind v4 Configuration
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Theme mapping aliases */
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  
+  /* Brand colors */
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  
+  /* Finance specific colors */
+  --color-expense: var(--expense);
+  --color-income: var(--income);
+}
+
+/* 
+  Default Theme (Light Mode) 
+*/
+:root {
+  --background: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  
+  --primary: #4f46e5;
+  --secondary: #94a3b8;
+  --border: #e2e8f0;
+
+  --expense: #ef4444;
+  --income: #10b981;
+}
+
+/* 
+  Dark Mode Theme 
+ 
+*/
+.dark {
+  --background: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  
+  --primary: #6366f1;
+  --secondary: #64748b;
+  --border: #334155;
+
+  --expense: #f87171;
+  --income: #34d399;
+}
+
+/* 
+  Global Resets & Base Styles
+*/
+body {
+  @apply bg-background text-text font-sans antialiased transition-colors duration-200;
+}
